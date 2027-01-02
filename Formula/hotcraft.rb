@@ -1,8 +1,8 @@
 class Hotcraft < Formula
   desc "Hot reload for C and C++: patches a running program on every save"
   homepage "https://github.com/hamdiwanis/hotcraft"
-  url "https://github.com/hamdiwanis/hotcraft/releases/download/v0.1.1/hcc-darwin-arm64.tar.gz"
-  sha256 "f5ee481767236362aa553b3dba29a13520c1b70f7e0c221020379fd4b53ff32f"
+  url "https://github.com/hamdiwanis/hotcraft/releases/download/v0.2.0/hcc-darwin-arm64.tar.gz"
+  sha256 "5ab8df2030c61eb33346799be00a236119cffd8241375c574764665bb73fa3b7"
   license "Apache-2.0"
 
   on_macos do
@@ -10,11 +10,15 @@ class Hotcraft < Formula
   end
 
   on_linux do
-    depends_on arch: :x86_64
-
     on_intel do
-      url "https://github.com/hamdiwanis/hotcraft/releases/download/v0.1.1/hcc-linux-amd64.tar.gz"
-      sha256 "6bf37bacd9c39e0caefbe7a030a75c674e418fec22b7112ecc0f23fcc4ce7fc6"
+      url "https://github.com/hamdiwanis/hotcraft/releases/download/v0.2.0/hcc-linux-amd64.tar.gz"
+      sha256 "5a12db41fab615d07bbd685a003a39945ae8fa6380938336bb25e5c366912237"
+    end
+    on_arm do
+      depends_on arch: :arm64
+
+      url "https://github.com/hamdiwanis/hotcraft/releases/download/v0.2.0/hcc-linux-arm64.tar.gz"
+      sha256 "d5e47809baabe776f6febebc048fe84453ed3223e20b215417e8544476b7f687"
     end
   end
 
